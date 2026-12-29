@@ -1,0 +1,6 @@
+.env
+vectorstore/
+__pycache__/
+.venv/
+.mypy_cache/
+.vscode/
