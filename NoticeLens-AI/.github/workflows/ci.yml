@@ -1,33 +1,71 @@
 
+# Workflow ka naam jo GitHub Actions tab mein show hoga.
 name: NoticeLens AI - CI Pipeline
 
+# Define karta hai ke workflow kin events par execute hoga.
 on:
+
+  # Jab main branch par koi commit push hoga,
+  # tab CI pipeline automatically run hogi.
   push:
     branches: [main]
 
+  # Jab main branch ke against Pull Request create ya update hogi,
+  # tab bhi CI pipeline run hogi.
   pull_request:
     branches: [main]
 
+# Workflow ke andar execute hone wale jobs define karta hai.
 jobs:
+
+  # Job ka internal identifier: test.
   test:
+
+    # GitHub Actions interface mein job ka display name.
     name: Run Automated Tests
 
+    # Job Ubuntu Linux environment par execute hoga.
     runs-on: ubuntu-latest
 
+    # Job ke andar execute hone wale steps.
     steps:
+
+      # Step 1: GitHub repository ka code runner par download karega.
       - name: Checkout Repository
+
+        # Official GitHub Action jo repository checkout karti hai.
         uses: actions/checkout@v4
 
+      # Step 2: Python environment configure karna.
       - name: Setup Python
+
+        # Official GitHub Action jo Python install/setup karti hai.
         uses: actions/setup-python@v5
+
+        # Python setup ki configuration.
         with:
+
+          # Project ke liye Python 3.13 version use hoga.
           python-version: "3.13"
 
+      # Step 3: Project ki required dependencies install karna.
       - name: Install Dependencies
+
+        # Shell commands execute karne ke liye run block.
         run: |
+
+          # Pip package manager ko latest version par upgrade karta hai.
           python -m pip install --upgrade pip
+
+          # requirements.txt mein listed packages install karta hai.
           pip install -r requirements.txt
 
+      # Step 4: Automated tests execute karna.
       - name: Run Pytest
+
+        # Terminal mein pytest command execute hogi.
         run: |
+
+          # Tests folder ke tamam pytest tests run karega.
+          # -v ka matlab verbose output: har test ka detailed result.
           python -m pytest tests/ -v
